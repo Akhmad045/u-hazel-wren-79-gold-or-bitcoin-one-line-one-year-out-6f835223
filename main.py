@@ -7,7 +7,7 @@ make.fun bounty u-hazel-wren-79-gold-or-bitcoin-one-line-one-year-out-6f835223
 Writes the picked one-line answer to /output/entry.txt (no trailing
 newline). Gate: 1-140 UTF-8 characters, one line, not only whitespace.
 
-Pick (139 chars, 139 bytes):
+Pick (139 chars, 141 bytes — the em dash is 3 bytes in UTF-8):
   Gold: Bitcoin fell 50% in a year and 15% in a day; gold fell 10%, with
   central banks still buying -- the store that survives its crash wins.
 
@@ -55,6 +55,9 @@ def self_test(dest=DEFAULT_DEST):
     data = ENTRY.encode("utf-8")
     if not (1 <= len(ENTRY) <= 140):
         errors.append("pick is %d chars, outside 1-140" % len(ENTRY))
+    if len(data) != 141:
+        errors.append("pick is %d bytes, expected 141 (em dash is 3 bytes)"
+                      % len(data))
     if not ENTRY.strip():
         errors.append("pick is only whitespace")
     if ENTRY != ENTRY.strip():
